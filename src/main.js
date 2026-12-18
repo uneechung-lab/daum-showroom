@@ -733,9 +733,14 @@ document.addEventListener('DOMContentLoaded', () => {
     overlay.addEventListener('click', closeDrawer);
 
     // Intercept CTA buttons
-    document.querySelectorAll('a[href="/inquiry.html"], .bottom-cta-section').forEach(btn => {
+    document.querySelectorAll('a[href="/inquiry.html"], #header .cta-button, .bottom-cta-section').forEach(btn => {
       btn.addEventListener('click', openDrawer);
     });
+
+    if (new URLSearchParams(window.location.search).get("inquiry") === "open") {
+      openDrawer();
+      window.history.replaceState({}, "", window.location.pathname);
+    }
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
